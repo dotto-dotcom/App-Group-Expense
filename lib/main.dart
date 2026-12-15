@@ -173,10 +173,10 @@ class _ModuleCPreviewHomeState extends State<ModuleCPreviewHome> {
     ];
 
     const titles = [
-      'Số dư (C1–C4, C8)',
-      'Thống kê (C5)',
-      'Hoạt động (C7)',
-      'Cài đặt (C6, C9)',
+      'Số dư',
+      'Thống kê',
+      'Hoạt động',
+      'Cài đặt',
     ];
 
     return Scaffold(
