@@ -41,6 +41,10 @@ dependencies:
   go_router: ^18.1.4
   provider: ^6.1.5+1
   intl: ^0.20.3
+  fl_chart: ^0.70.2
+  flutter_local_notifications: ^18.0.1
+  timezone: ^0.10.0
+  shared_preferences: ^2.5.2
 
 dev_dependencies:
   flutter_test:
