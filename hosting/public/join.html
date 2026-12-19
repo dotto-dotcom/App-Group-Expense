@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bạn được mời vào một nhóm chia tiền</title>
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Chia tiền nhóm">
+  <meta property="og:title" content="Bạn được mời vào một nhóm chia tiền 💸">
+  <meta property="og:description" content="Nhấn để mở ứng dụng Chia tiền nhóm và tham gia.">
+  <meta property="og:image" content="https://app-group-expense.web.app/invite.jpg">
+  <meta property="og:image:width" content="615">
+  <meta property="og:image:height" content="418">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <style>
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+           background: #f3f7f6; color: #1b1c1c; }
+    main { max-width: 420px; margin: 0 auto; padding: 24px 16px 40px; text-align: center; }
+    img { width: 100%; border-radius: 16px; display: block; }
+    h1 { font-size: 22px; margin: 20px 0 8px; }
+    p { color: #444; line-height: 1.5; margin: 8px 0; }
+    .code { font-size: 32px; font-weight: 700; letter-spacing: 8px; color: #00695c;
+            background: #d7efea; border-radius: 12px; padding: 12px; margin: 16px 0; }
+    .btn { display: block; padding: 14px; border-radius: 12px; font-size: 16px; font-weight: 600;
+           text-decoration: none; margin-top: 12px; border: none; width: 100%; cursor: pointer; }
+    .primary { background: #00897b; color: #fff; }
+    .secondary { background: #fff; color: #00695c; border: 1px solid #9ccfc7; }
+    .hint { font-size: 14px; color: #666; margin-top: 20px; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <img src="/invite.jpg" alt="">
+    <h1>Bạn được mời vào một nhóm chia tiền</h1>
+
+    <div id="valid" class="hidden">
+      <p>Mã mời của bạn:</p>
+      <div class="code" id="code"></div>
+      <a class="btn primary" id="open">Mở ứng dụng để tham gia</a>
+      <button class="btn secondary" id="copy" type="button">Sao chép mã</button>
+      <p class="hint">
+        Nếu nút không mở được ứng dụng: mở app Chia tiền nhóm →
+        <b>+ Nhóm</b> → <b>Tham gia bằng mã mời</b> và nhập mã ở trên.
+      </p>
+    </div>
+
+    <p id="invalid" class="hidden">Đường dẫn mời không hợp lệ.</p>
+  </main>
+
+  <script>
+    var parts = location.pathname.split('/').filter(Boolean);
+    var code = (parts[1] || '').toUpperCase();
+
+    if (/^[A-Z0-9]{6}$/.test(code)) {
+      document.getElementById('valid').classList.remove('hidden');
+      document.getElementById('code').textContent = code;
+
+      var appLink = 'chiatien://app/join/' + code;
+      var isAndroid = /Android/i.test(navigator.userAgent);
+      document.getElementById('open').href = isAndroid
+        ? 'intent://app/join/' + code +
+          '#Intent;scheme=chiatien;package=com.nhom.groupexpense.app_group_expense;end'
+        : appLink;
+
+      document.getElementById('copy').onclick = function () {
+        var btn = this;
+        var done = function () { btn.textContent = 'Đã sao chép ' + code; };
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(code).then(done, done);
+        } else {
+          done();
+        }
+      };
+    } else {
+      document.getElementById('invalid').classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
