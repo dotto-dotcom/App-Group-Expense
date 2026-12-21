@@ -37,7 +37,7 @@ class GroupExpenseApp extends StatelessWidget {
     final themeController = context.watch<ThemeController>();
 
     return MaterialApp.router(
-      title: 'Chia tiền nhóm',
+      title: 'Chitiu',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
