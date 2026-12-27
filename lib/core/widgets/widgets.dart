@@ -11,5 +11,6 @@ export 'expense_card.dart';
 export 'group_card.dart';
 export 'loading_state.dart';
 export 'empty_state.dart';
+export 'money_input.dart';
 export 'widgets_demo_screen.dart';
 

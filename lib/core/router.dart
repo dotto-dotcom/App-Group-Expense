@@ -9,6 +9,8 @@ import '../features/auth/forgot_password_screen.dart';
 import '../features/auth/login_screen.dart';
 import '../features/auth/profile_screen.dart';
 import '../features/auth/register_screen.dart';
+import '../features/expenses/expense_detail_screen.dart';
+import '../features/expenses/expense_form_screen.dart';
 import '../features/groups/create_group_screen.dart';
 import '../features/groups/group_detail_screen.dart';
 import '../features/groups/group_service.dart';
@@ -110,6 +112,28 @@ GoRouter createRouter(AuthStateNotifier authState) {
                 path: 'members',
                 builder: (context, state) =>
                     MembersScreen(groupId: state.pathParameters['id']!),
+              ),
+              GoRoute(
+                path: 'expenses/add',
+                builder: (context, state) => ExpenseFormScreen(
+                  groupId: state.pathParameters['id']!,
+                ),
+              ),
+              GoRoute(
+                path: 'expenses/:expenseId',
+                builder: (context, state) => ExpenseDetailScreen(
+                  groupId: state.pathParameters['id']!,
+                  expenseId: state.pathParameters['expenseId']!,
+                ),
+                routes: [
+                  GoRoute(
+                    path: 'edit',
+                    builder: (context, state) => ExpenseFormScreen(
+                      groupId: state.pathParameters['id']!,
+                      expenseId: state.pathParameters['expenseId'],
+                    ),
+                  ),
+                ],
               ),
             ],
           ),
