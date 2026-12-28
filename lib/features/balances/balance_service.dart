@@ -9,6 +9,7 @@ import '../../models/expense.dart';
 import '../../models/group.dart';
 import '../../models/settlement.dart';
 import '../activity/activity_service.dart';
+import '../expenses/expense_service.dart';
 
 /// Represents a simplified transfer suggestion: [fromUid] pays [toUid] [amount] VND.
 class DebtTransfer {
@@ -180,18 +181,8 @@ class BalanceService {
   }
 
   /// Streams all expenses of [groupId].
-  ///
-  /// Once Huy's `ExpenseService.watchExpenses(groupId)` is merged, this can
-  /// delegate directly to it.
   Stream<List<Expense>> watchExpenses(String groupId) {
-    return _expensesRef(groupId)
-        .orderBy('date', descending: true)
-        .snapshots()
-        .map(
-          (snap) => snap.docs
-              .map((doc) => Expense.fromMap(doc.id, doc.data()))
-              .toList(),
-        );
+    return ExpenseService.instance.watchExpenses(groupId);
   }
 
   /// Streams all groups that [uid] belongs to (used by C8 `SummaryCard`).

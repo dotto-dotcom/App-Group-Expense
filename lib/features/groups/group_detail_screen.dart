@@ -5,6 +5,7 @@ import '../../core/theme.dart';
 import '../../models/group.dart';
 import '../activity/activity_screen.dart';
 import '../balances/balances_view.dart';
+import '../expenses/expenses_view.dart';
 import '../stats/stats_view.dart';
 import 'group_service.dart';
 
@@ -85,7 +86,7 @@ class _GroupDetailScreenState extends State<GroupDetailScreen> {
             ),
             body: TabBarView(
               children: [
-                const _ExpensesPlaceholder(),
+                ExpensesView(groupId: groupId),
                 BalancesView(groupId: groupId),
                 StatsView(groupId: groupId),
                 ActivityScreen(groupId: groupId, showAppBar: false),
@@ -94,34 +95,6 @@ class _GroupDetailScreenState extends State<GroupDetailScreen> {
           ),
         );
       },
-    );
-  }
-}
-
-class _ExpensesPlaceholder extends StatelessWidget {
-  const _ExpensesPlaceholder();
-
-  @override
-  Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(AppTheme.spaceLg),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(Icons.receipt_long_outlined, size: 56, color: colorScheme.outline),
-            const SizedBox(height: AppTheme.spaceMd),
-            Text(
-              'Danh sách khoản chi sẽ hiển thị ở đây.',
-              textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                    color: colorScheme.onSurfaceVariant,
-                  ),
-            ),
-          ],
-        ),
-      ),
     );
   }
 }
